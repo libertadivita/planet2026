@@ -1,11 +1,13 @@
 ﻿var express = require('express');
 var router = express.Router();
 
+var checkAuth = require("../middlewares/checkAuth.js");
+
 // Подключаем модель Planet
 var Planet = require('../models/planet').Planet;
 
 /* Страница планеты */
-router.get("/:nick", async function(req, res, next) {
+router.get("/:nick", checkAuth, async function(req, res, next) {
   var planets = await Planet.find({ nick: req.params.nick });
   
   console.log(planets); 
