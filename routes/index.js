@@ -7,4 +7,8 @@ router.get('/', function(req, res, next) {
   res.render('index', { title: 'Planet', counter: req.session.counter});
 });
 
+router.get('/logreg', function(req, res, next) {
+  res.render('logreg', { title: 'Вход', error: null });
+});
+
 module.exports = router;
