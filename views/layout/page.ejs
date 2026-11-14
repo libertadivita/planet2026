@@ -23,10 +23,20 @@
           <% } %>
         </ul>
         <ul class="nav navbar-nav navbar-right">
+          <% if (user) { %>
+            <!-- Для залогиненного пользователя: кнопка "Выйти" -->
+            <form action="/logout" method="post" class="d-flex">
+              <li class="nav-item">
+                <button type="submit" class="nav-link btn btn-link" style="text-decoration: none;">Выйти (<%= user.username %>)</button>
+              </li>
+            </form>
+          <% } else { %>
+            <!-- Для незалогиненного пользователя: ссылка "Войти" -->
             <li class="nav-item">
               <a class="nav-link" href="/logreg">Войти</a>
             </li>
-          </ul>
+          <% } %>
+        </ul>
       </div>
     </div>
   </nav>

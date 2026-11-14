@@ -46,4 +46,11 @@ router.post('/logreg', async function(req, res, next) {
   }
 });
 
+/* POST logout. */
+router.post('/logout', function(req, res, next) {
+  req.session.destroy(); // Уничтожаем сессию
+  res.locals.user = null; // Сбрасываем глобальную переменную
+  res.redirect('/'); // Перекидываем на главную
+});
+
 module.exports = router;
