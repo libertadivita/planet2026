@@ -9,7 +9,13 @@ var planetSchema = new Schema({
     required: true
   },
   avatar: String,
-  desc: String
+  desc: String,
+  diameter: String,       // <-- Новое
+  distance: String,       // <-- Новое
+  moons: Number,          // <-- Новое
+  temperature: String,    // <-- Новое
+  rotationPeriod: String, // <-- Новое
+  axialTilt: String       // <-- Новое
 });
 
 var Planet = mongoose.model('Planet', planetSchema);

@@ -1,13 +1,30 @@
 <% layout('./layout/page.ejs') %>
 
-<% if (user) { %>
-  <h1>Привет, <%= user.username %>!</h1>
-<% } else { %>
-  <h1>Привет, незалогиненный пользователь</h1>
-  <p>Пожалуйста, <a href="/logreg">войдите</a>, чтобы увидеть все страницы сайта.</p>
-<% } %>
+<div class="hero-banner text-center">
+  <h1 class="display-3 fw-bold">Исследуй Вселенную</h1>
+  <p class="lead">Добро пожаловать на борт, <%= user ? user.username : 'гость' %>!</p>
+  <p>Счетчик ваших визитов: <strong><%= counter %></strong></p>
+</div>
 
-<h1><%= title %></h1>
-<p>Welcome to <%= title %></p>
-<p>Счетчик посещений: <%= counter %></p>
-
+<!-- Сетка планет -->
+<h2 class="text-center mb-4">Планеты Солнечной системы</h2>
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 justify-content-center">
+  <% if (typeof planets !== 'undefined' && planets.length > 0) { %>
+    <% planets.forEach(function(planet) { %>
+      <div class="col">
+        <div class="card planet-card h-100">
+          <img src="/images/<%= planet.nick %>.jpg" alt="<%= planet.title %>">
+          <div class="card-body text-center">
+            <h5 class="card-title"><%= planet.title %></h5>
+            <a href="/planets/<%= planet.nick %>" class="btn btn-space mt-3">Исследовать</a>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+      <% } else if (typeof searchQuery !== 'undefined' && searchQuery) { %>
+      <!-- Если это поиск, но ничего не найдено -->
+      <div class="col-12 text-center">
+        <h4>По запросу "<%= searchQuery %>" ничего не найдено.</h4>
+      </div>
+    <% } %>
+</div>

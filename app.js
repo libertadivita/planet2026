@@ -30,8 +30,8 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(session({
-  secret: "PlanetSecret", 
-  cookie: { maxAge: 60 * 1000 }, 
+  secret: "super-secret-planet-key-8f9a2b", 
+  cookie: { maxAge: 24 * 60 * 60 * 1000 }, 
   proxy: true,
   resave: true,
   saveUninitialized: true,
@@ -54,20 +54,25 @@ app.use('/users', usersRouter);
 
 app.use('/planets', planetsRouter);
 
-// catch 404 and forward to error handler
+// 1. Ловим ошибку 404 (Страница не найдена)
 app.use(function(req, res, next) {
   next(createError(404));
 });
 
-// error handler
+// 2. Обработчик всех остальных ошибок
 app.use(function(err, req, res, next) {
-  // set locals, only providing error in development
-  res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
+  // Устанавливаем статус (404, 500 и т.д.)
+  var status = err.status || 500;
+  
+  // В режиме разработки передаем стек ошибки для отладки
+  var errorDetails = req.app.get('env') === 'development' ? err : { status: status, stack: '' };
 
-  // render the error page
-  res.status(err.status || 500);
-  res.render('error', { title: 'Planet' });
+  // Рендерим наш шаблон error.ejs
+  res.status(status).render('error', {
+    title: 'Ошибка ' + status,
+    message: err.message,
+    error: errorDetails
+  });
 });
 
 module.exports = app;

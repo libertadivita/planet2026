@@ -1,33 +1,32 @@
 ﻿<% layout('./layout/page.ejs') %>
 
-<div class="container mt-4">
-  <h1>Регистрация и вход</h1>
-  <p>Введите имя пользователя и пароль. Если такого пользователя нет, он будет создан.</p>
-  
-  <form class="form-horizontal" action="/logreg" method="post">
-    <div class="form-group mb-3">
-      <label class="control-label col-sm-2">Имя</label>
-      <div class="col-sm-5">
-        <input class="form-control" type="text" placeholder="Введите имя" name="username" />
-      </div>
-    </div>
-    <div class="form-group mb-3">
-      <label class="control-label col-sm-2">Пароль</label>
-      <div class="col-sm-5">
-        <input class="form-control" type="password" placeholder="Введите пароль" name="password" />
-      </div>
-    </div>
-    <div class="form-group">
-      <div class="col-sm-offset-2 col-sm-5">
-        <input class="btn btn-primary" type="submit" value="Войти" />
-      </div>
-    </div>
+<div class="d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+  <div class="card shadow-lg border-0 login-card" style="width: 100%; max-width: 500px;">
+    <div class="card-body p-5">
+      
+      <h1 class="mb-3 text-center login-title">Регистрация и вход</h1>
+      <p class="text-center mb-4 text-body">Введите имя пользователя и пароль.</p>
+      
+      <form action="/logreg" method="post">
+        <div class="mb-3">
+          <label class="form-label text-body">Имя</label>
+          <input class="form-control form-control-lg" type="text" placeholder="Введите имя" name="username" required />
+        </div>
+        
+        <div class="mb-4">
+          <label class="form-label text-body">Пароль</label>
+          <input class="form-control form-control-lg" type="password" placeholder="Введите пароль" name="password" required />
+        </div>
+        
+        <button class="btn btn-primary btn-lg w-100" type="submit">Войти</button>
 
-     <!-- Блок вывода ошибки -->
-    <% if (error) { %>
-      <div class="alert alert-danger mt-3 col-sm-7 offset-sm-2">
-        <%= error %>
-      </div>
-    <% } %>
-  </form>
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="alert alert-danger mt-4 mb-0 text-center">
+            <%= error %>
+          </div>
+        <% } %>
+      </form>
+
+    </div>
+  </div>
 </div>

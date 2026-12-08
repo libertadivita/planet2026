@@ -8,8 +8,11 @@ module.exports = async function(req, res, next) {
     // Ищем его в базе по ID
     var user = await User.findById(req.session.user_id);
     if (user) {
-      res.locals.user = user; // Делаем пользователя глобальной переменной
-    }
+    res.locals.user = { 
+      _id: user._id, 
+      username: user.username 
+    }; // Передаем только имя и ID
+  }
   }
   
   next(); // Передаем управление дальше

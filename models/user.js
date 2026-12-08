@@ -6,7 +6,8 @@ var userSchema = new Schema({
   username: {
     type: String,
     unique: true,
-    required: true
+    required: true,
+    minlength: [3, 'Имя должно быть не короче 3 символов']
   },
   hashedPassword: {
     type: String,

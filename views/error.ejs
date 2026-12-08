@@ -1,5 +1,30 @@
 <% layout('./layout/page.ejs') %>
 
-<h1><%= message %></h1>
-<h2><%= error.status %></h2>
-<pre><%= error.stack %></pre>
+<div class="d-flex flex-column justify-content-center align-items-center" style="min-height: 60vh; text-align: center;">
+  
+  <!-- Неоновый номер ошибки -->
+  <h1 class="display-1 fw-bold error-code mb-4"><%= error.status %></h1>
+  
+  <!-- Заголовок -->
+  <h2 class="mb-3"><%= message %></h2>
+  
+  <!-- Текст в зависимости от ошибки -->
+  <% if (error.status == 404) { %>
+    <p class="lead text-muted mb-5">Похоже, вы забрели в черную дыру. Навигационные карты не находят этот сектор.</p>
+  <% } else { %>
+    <p class="lead text-muted mb-5">Двигатель дал сбой. Наши техники уже чинят гиперпространственный модуль.</p>
+  <% } %>
+
+  <!-- Кнопка возврата -->
+  <a href="/" class="btn btn-primary btn-lg px-4" style="border-radius: 30px;">
+    <span style="margin-right: 8px;">🚀</span> Вернуться на Землю
+  </a>
+
+  <!-- Технические детали (только для разработчика) -->
+  <% if (error.stack && error.stack.length > 0) { %>
+    <div class="mt-5 p-3 border rounded" style="max-width: 600px; text-align: left; font-size: 0.8rem; opacity: 0.5;">
+      <strong>DEBUG:</strong>
+      <pre class="mb-0 mt-2" style="white-space: pre-wrap;"><%= error.stack %></pre>
+    </div>
+  <% } %>
+</div>

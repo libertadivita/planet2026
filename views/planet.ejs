@@ -1,5 +1,53 @@
 ﻿<% layout('./layout/page.ejs') %>
 
-<h1><%= title %></h1>
-<img src="<%= picture %>" alt="<%= title %>" />
-<h4>Описание планеты: <%= desc %></h4>
+<div class="row align-items-center mt-5 mb-5">
+  <div class="col-md-5 text-center mb-4">
+    <img src="<%= picture %>" alt="<%= title %>" class="img-fluid rounded-circle shadow-lg" style="max-width: 350px; border: 3px solid #45a29e;">
+  </div>
+  <div class="col-md-7">
+    <h1 class="display-4"><%= title %></h1>
+    <p class="lead" style="text-align: justify;"><%= desc %></p>
+    <a href="/" class="btn btn-outline-info mt-3">← Назад к планетам</a>
+  </div>
+</div>
+
+<!-- Блок с научными характеристиками -->
+<h3 class="text-center mb-4">Физические характеристики</h3>
+<div class="row g-4 mb-5">
+  <div class="col-md-4 col-sm-6">
+    <div class="p-3 border rounded text-center bg-body-tertiary h-100">
+      <h6 class="text-info mb-2">Диаметр</h6>
+      <h4 class="mb-0"><%= diameter %></h4>
+    </div>
+  </div>
+  <div class="col-md-4 col-sm-6">
+    <div class="p-3 border rounded text-center bg-body-tertiary h-100">
+      <h6 class="text-info mb-2">Расстояние до Солнца</h6>
+      <h4 class="mb-0"><%= distance %></h4>
+    </div>
+  </div>
+  <div class="col-md-4 col-sm-6">
+    <div class="p-3 border rounded text-center bg-body-tertiary h-100">
+      <h6 class="text-info mb-2">Спутники</h6>
+      <h4 class="mb-0"><%= moons %></h4>
+    </div>
+  </div>
+  <div class="col-md-4 col-sm-6">
+    <div class="p-3 border rounded text-center bg-body-tertiary h-100">
+      <h6 class="text-warning mb-2">Температура поверхности</h6>
+      <h4 class="mb-0"><%= temperature %></h4>
+    </div>
+  </div>
+  <div class="col-md-4 col-sm-6">
+    <div class="p-3 border rounded text-center bg-body-tertiary h-100">
+      <h6 class="text-warning mb-2">Период вращения (сутки)</h6>
+      <h4 class="mb-0"><%= rotationPeriod %></h4>
+    </div>
+  </div>
+  <div class="col-md-4 col-sm-6">
+    <div class="p-3 border rounded text-center bg-body-tertiary h-100">
+      <h6 class="text-warning mb-2">Наклон оси</h6>
+      <h4 class="mb-0"><%= axialTilt %></h4>
+    </div>
+  </div>
+</div>

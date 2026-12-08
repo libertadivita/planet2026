@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Темный фон (космос) -->
+  <rect width="64" height="64" rx="12" fill="#0b0c10"/>
+  
+  <!-- Кольцо (нарисовано как эллипс) -->
+  <ellipse cx="32" cy="32" rx="28" ry="10" fill="none" stroke="#66fcf1" stroke-width="6" transform="rotate(-20 32 32)"/>
+  
+  <!-- Планета (перекрывает часть кольца спереди) -->
+  <circle cx="32" cy="32" r="14" fill="#e76f51"/>
+</svg>
